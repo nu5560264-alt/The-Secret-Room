@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCC: The Secret Room — Escape the Unknown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="stage"></div>
+<div id="flash"></div>
+
+<!-- ============ HUD ============ -->
+<div id="hud" class="hidden">
+  <div id="levelTag"><span id="lvlNum">LEVEL 1</span><span id="lvlName">THE UNKNOWN ROOM</span></div>
+  <div id="objective">
+    <div class="oh">OBJECTIVE</div>
+    <div id="objText"></div>
+    <div id="objCode"></div>
+  </div>
+  <div id="crosshair"></div>
+  <div id="prompt"></div>
+  <div id="msg"></div>
+  <div id="toast"></div>
+  <div id="hotbar"></div>
+  <div id="hudHelp"><kbd>I</kbd> Inventory &nbsp; <kbd>R</kbd> Use item &nbsp; <kbd>ESC</kbd> Pause</div>
+</div>
+
+<div id="banner"><div id="bnNum"></div><div id="bnName"></div></div>
+<div id="clickhint" class="hidden">CLICK ON THE SCREEN TO CONTROL THE CAMERA</div>
+
+<!-- ============ MAIN MENU ============ -->
+<section id="menu" class="screen">
+  <div class="menu-bg"></div>
+  <div class="menu-card">
+    <div class="logo"><span class="hex"></span><span class="logo-text">SCC</span></div>
+    <h1>THE SECRET ROOM</h1>
+    <h2>ESCAPE THE UNKNOWN</h2>
+    <div class="menu-buttons">
+      <button id="btnStart" class="btn primary">START GAME</button>
+      <button id="btnContinue" class="btn">CONTINUE</button>
+      <button id="btnHow" class="btn">HOW TO PLAY</button>
+    </div>
+    <p class="small">Best played in a desktop browser with keyboard and mouse.</p>
+  </div>
+</section>
+
+<!-- ============ HOW TO PLAY ============ -->
+<section id="howto" class="screen hidden">
+  <div class="panel wide">
+    <h3>HOW TO PLAY</h3>
+    <p class="lead">You wake up inside an abandoned SCC research facility. Explore the rooms, read the secret messages, collect objects, solve the puzzles and restore the Central System.</p>
+    <div class="grid2">
+      <div>
+        <h4>MOVEMENT</h4>
+        <ul class="keys">
+          <li><kbd>↑</kbd><kbd>W</kbd> Forward</li>
+          <li><kbd>↓</kbd><kbd>S</kbd> Backward</li>
+          <li><kbd>←</kbd><kbd>A</kbd> Move left</li>
+          <li><kbd>→</kbd><kbd>D</kbd> Move right</li>
+          <li><kbd>Mouse</kbd> Look around</li>
+          <li><kbd>Shift</kbd> Run</li>
+        </ul>
+      </div>
+      <div>
+        <h4>ACTIONS</h4>
+        <ul class="keys">
+          <li><kbd>E</kbd> Interact / read / open</li>
+          <li><kbd>F</kbd> Pick up an object</li>
+          <li><kbd>I</kbd> Open / close inventory</li>
+          <li><kbd>R</kbd> Use the selected item on what you look at</li>
+          <li><kbd>1</kbd>–<kbd>8</kbd> Select an inventory item</li>
+          <li><kbd>ESC</kbd> Pause</li>
+        </ul>
+      </div>
+    </div>
+    <h4>TIPS</h4>
+    <ul class="tips">
+      <li>Look at an object: a message tells you which key to press.</li>
+      <li>To use an item: select it (inventory or number keys), look at the door / computer / lock and press <b>R</b>.</li>
+      <li>Clues about the final archive code are scattered across the rooms. They are saved in your inventory notes.</li>
+      <li>Your progress is saved automatically at every checkpoint (localStorage).</li>
+    </ul>
+    <button id="btnHowBack" class="btn primary">BACK</button>
+  </div>
+</section>
+
+<!-- ============ PAUSE ============ -->
+<section id="pause" class="screen hidden">
+  <div class="panel">
+    <h3>PAUSED</h3>
+    <div class="menu-buttons">
+      <button id="btnResume" class="btn primary">RESUME</button>
+      <button id="btnRestart" class="btn">RESTART FROM CHECKPOINT</button>
+      <button id="btnPauseHow" class="btn">HOW TO PLAY</button>
+      <button id="btnQuit" class="btn">MAIN MENU</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INVENTORY ============ -->
+<section id="inventory" class="screen hidden">
+  <div class="panel wide">
+    <h3>INVENTORY</h3>
+    <div id="invGrid"></div>
+    <div id="invDetail"></div>
+    <div class="code-note">ARCHIVE CODE NOTES: <span id="invCode">? ? ? ?</span></div>
+    <p class="small">Click an item to select it. Close the inventory, look at the right object and press <b>R</b> to use it.</p>
+    <button id="invClose" class="btn primary">CLOSE (I)</button>
+  </div>
+</section>
+
+<!-- ============ READER ============ -->
+<section id="reader" class="screen hidden">
+  <div id="readerCard" class="paper">
+    <div id="rdTitle"></div>
+    <pre id="rdBody"></pre>
+    <button id="rdClose" class="btn primary">CLOSE (E)</button>
+  </div>
+</section>
+
+<!-- ============ KEYPAD ============ -->
+<section id="keypad" class="screen hidden">
+  <div class="panel keypad-panel">
+    <h3 id="kpTitle">KEYPAD</h3>
+    <p id="kpHint" class="small"></p>
+    <div id="kpDisplay">– – – –</div>
+    <div id="kpStatus"></div>
+    <div id="kpKeys"></div>
+    <button id="kpClose" class="btn">CANCEL (ESC)</button>
+  </div>
+</section>
+
+<!-- ============ VICTORY ============ -->
+<section id="victory" class="screen hidden">
+  <div class="victory-card">
+    <div class="logo"><span class="hex"></span><span class="logo-text">SCC</span></div>
+    <h1 class="vt">SCC SYSTEM RESTORED</h1>
+    <h2 class="vs">MISSION COMPLETED</h2>
+    <p class="lead">The Central System is back online and the facility is open again.<br>The secret of SCC is no longer unknown.</p>
+    <div class="vstats">Escape time: <b id="vTime">00:00</b></div>
+    <div class="menu-buttons row">
+      <button id="btnAgain" class="btn primary">PLAY AGAIN</button>
+      <button id="btnVMenu" class="btn">MAIN MENU</button>
+    </div>
+  </div>
+</section>
+
+<div id="loading" class="hidden">LOADING FACILITY…</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
